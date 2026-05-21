@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarcasm Detector</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+    }
+
+    .card {
+      width: min(90vw, 560px);
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border: 1px solid #d3d8e0;
+      border-radius: 8px;
+      padding: 10px;
+      box-sizing: border-box;
+      font: inherit;
+    }
+
+    button {
+      margin-top: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #2b6cff;
+      color: #fff;
+      padding: 10px 14px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+    }
+
+    #output {
+      margin-top: 14px;
+      min-height: 56px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef3ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+    }
+
+    .emoji {
+      font-size: 1.6rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Sarcasm Detector</h1>
+    <textarea id="inputText" placeholder="Type a sentence..."></textarea>
+    <button id="analyzeBtn" type="button">Detect</button>
+    <section id="output" aria-live="polite">Enter text and click Detect.</section>
+  </main>
+
+  <script>
+    const sarcasticIndicators = [
+      /yeah\s*right/i,
+      /totally/i,
+      /as if/i,
+      /sure/i,
+      /great/i,
+      /amazing/i,
+      /love that for me/i,
+      /just what i needed/i,
+      /\.{3}/,
+      /!{2,}/
+    ];
+
+    function isSarcastic(text) {
+      return sarcasticIndicators.some((pattern) => pattern.test(text));
+    }
+
+    function detectSarcasm() {
+      const text = document.getElementById('inputText').value.trim();
+      const output = document.getElementById('output');
+
+      if (!text) {
+        output.textContent = 'Please enter some text first.';
+        return;
+      }
+
+      if (isSarcastic(text)) {
+        output.innerHTML = '<span class="emoji" aria-hidden="true">🤣</span><span>Text looks sarcastic.</span>';
+      } else {
+        output.innerHTML = '<span class="emoji" aria-hidden="true">😕</span><span>Text does not look funny.</span>';
+      }
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', detectSarcasm);
+  </script>
+</body>
+</html>
